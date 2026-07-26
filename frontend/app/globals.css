@@ -1,0 +1,259 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 33% 97%;
+  --foreground: 221 28% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 221 28% 12%;
+  --primary: 174 72% 29%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 27 92% 55%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 210 24% 92%;
+  --muted-foreground: 216 13% 42%;
+  --accent: 220 72% 54%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 24% 86%;
+  --input: 214 24% 86%;
+  --ring: 174 72% 29%;
+  --chart-1: 174 72% 29%;
+  --chart-2: 27 92% 55%;
+  --chart-3: 262 52% 55%;
+  --chart-4: 192 82% 38%;
+  --chart-5: 215 16% 47%;
+}
+
+.dark {
+  --background: 220 22% 9%;
+  --foreground: 210 18% 94%;
+  --card: 220 18% 13%;
+  --card-foreground: 210 18% 94%;
+  --primary: 172 66% 44%;
+  --primary-foreground: 220 21% 9%;
+  --secondary: 29 92% 55%;
+  --secondary-foreground: 220 21% 9%;
+  --muted: 220 14% 18%;
+  --muted-foreground: 214 10% 68%;
+  --accent: 217 70% 61%;
+  --accent-foreground: 220 21% 9%;
+  --destructive: 0 70% 58%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 13% 24%;
+  --input: 220 13% 24%;
+  --ring: 172 66% 44%;
+  --chart-1: 172 66% 44%;
+  --chart-2: 29 92% 55%;
+  --chart-3: 262 52% 62%;
+  --chart-4: 192 72% 45%;
+  --chart-5: 215 14% 58%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, hsl(var(--primary) / 0.08), transparent 30%),
+    linear-gradient(225deg, hsl(var(--secondary) / 0.08), transparent 28%),
+    linear-gradient(180deg, hsl(var(--background)), hsl(210 38% 95%));
+  color: hsl(var(--foreground));
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.dark body {
+  background:
+    linear-gradient(135deg, hsl(var(--primary) / 0.13), transparent 30%),
+    linear-gradient(225deg, hsl(var(--secondary) / 0.08), transparent 28%),
+    linear-gradient(180deg, hsl(220 22% 9%), hsl(222 22% 11%));
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), var(--font-inter), system-ui, sans-serif;
+}
+
+::selection {
+  background: hsl(var(--primary) / 0.18);
+}
+
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
+
+.surface-grid {
+  background-image:
+    linear-gradient(hsl(var(--foreground) / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--foreground) / 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.table-row-soft {
+  @apply cursor-pointer transition-all duration-200 hover:bg-primary/5 hover:shadow-sm even:bg-muted/20;
+}
+
+.card-hover {
+  @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl dark:hover:shadow-primary/5;
+}
+
+button {
+  @apply active:scale-[0.98] transition-all;
+}
+
+.page-enter {
+  @apply animate-in fade-in slide-in-from-bottom-3 duration-500 fill-mode-both;
+}
+
+.stagger-enter > * {
+  animation: rise-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-enter > *:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.stagger-enter > *:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.stagger-enter > *:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.stagger-enter > *:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+.stagger-enter > *:nth-child(6) {
+  animation-delay: 350ms;
+}
+
+.glass-panel {
+  @apply border border-white/20 bg-white/10 shadow-2xl backdrop-blur-xl;
+}
+
+.auth-gradient {
+  background:
+    linear-gradient(115deg, hsl(var(--primary) / 0.42), transparent 36%),
+    linear-gradient(245deg, hsl(var(--secondary) / 0.28), transparent 34%),
+    linear-gradient(135deg, hsl(174 72% 22%), hsl(221 28% 12%));
+  background-size: 140% 140%;
+  animation: gradient-drift 14s ease-in-out infinite alternate;
+}
+
+.animated-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.animated-surface::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    linear-gradient(110deg, transparent 0%, hsl(var(--primary) / 0.12) 32%, transparent 58%),
+    linear-gradient(290deg, transparent 10%, hsl(var(--secondary) / 0.10) 48%, transparent 72%);
+  background-size: 220% 220%;
+  animation: gradient-drift 18s ease-in-out infinite alternate;
+}
+
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 20%, hsl(0 0% 100% / 0.26) 48%, transparent 76%);
+  animation: shine-sweep 5.5s ease-in-out infinite;
+}
+
+.float-soft {
+  animation: float-soft 5.5s ease-in-out infinite;
+}
+
+.pulse-ring {
+  box-shadow: 0 0 0 0 hsl(var(--primary) / 0.32);
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+@keyframes gradient-drift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shine-sweep {
+  0%,
+  42% {
+    transform: translateX(-120%);
+  }
+  58%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.32);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 12px hsl(var(--primary) / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
